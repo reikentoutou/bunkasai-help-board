@@ -53,7 +53,7 @@ a { color: inherit; }
 .note span { font-size: 11px; font-weight: 750; }
 .note b { font-weight: 900; line-height: 1.12; }
 .note em { font-size: 11px; font-style: normal; }
-.note-help { left: 15%; top: 23%; width: 148px; transform: rotate(-12deg); background: #f5d963; font-size: 24px; z-index: 2; }
+.note-help { left: 15%; top: 23%; width: 148px; transform: rotate(-12deg); background: #f5d963; font-size: 22px; z-index: 2; }
 .note-lend { left: 44%; top: 53%; width: 163px; transform: rotate(9deg); background: #b6e4cd; font-size: 22px; z-index: 3; }
 .note-question { right: 10%; top: 17%; width: 116px; transform: rotate(14deg); background: #d8c3ff; font-size: 21px; }
 .spark { position: absolute; z-index: 4; color: var(--yellow); line-height: 1; }
