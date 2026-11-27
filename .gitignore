@@ -10,3 +10,4 @@ instance/
 *.pubxml*
 *publish-profile*
 requirements.md
+vendor/
