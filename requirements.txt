@@ -1,0 +1,6 @@
+Flask>=3.1,<4
+gunicorn>=23,<27
+azure-data-tables>=12.7,<13
+azure-identity>=1.23,<2
+azure-storage-blob>=12.25,<13
+Pillow>=12.2,<13
