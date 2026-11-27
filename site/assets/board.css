@@ -125,7 +125,7 @@ dialog::backdrop { background: #1d112cb0; }
   .wordmark { gap: 7px; font-size: 14px; }
   .hero { margin-top: 15px; min-height: 380px; align-items: start; border-radius: 17px; }
   .hero-content { padding: 25px 22px; }
-  .hero p { margin: 14px 0; font-size: 12px; max-width: 19em; }
+  .hero p { margin: 14px 0; font-size: 12px; max-width: 26em; }
   .hero-art { left: 50%; right: auto; top: auto; bottom: 0; width: 343px; min-width: 0; height: 163px; transform: translateX(-47%); }
   .grid-paper { inset: 9% -42% -43% -30%; }
   .note { padding: 10px; gap: 4px; }

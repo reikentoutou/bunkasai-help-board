@@ -1,8 +1,9 @@
 import sqlite3
 from contextlib import closing
+from itertools import islice
 from pathlib import Path
 
-from azure.core.exceptions import ResourceNotFoundError
+from azure.core.exceptions import AzureError, ResourceNotFoundError
 from azure.data.tables import TableClient
 from azure.identity import ManagedIdentityCredential
 from azure.storage.blob import BlobServiceClient, ContentSettings
@@ -59,7 +60,6 @@ class AzureBoard:
 
     def posts(self):
         entities = self.table.query_entities("PartitionKey eq 'posts'", results_per_page=100)
-        first_page = next(entities.by_page(), [])
         return [
             {
                 "id": entity["RowKey"],
@@ -69,7 +69,7 @@ class AzureBoard:
                 "deadline": entity["deadline"],
                 "has_image": entity["has_image"],
             }
-            for entity in first_page
+            for entity in islice(entities, 100)
         ]
 
     def save(self, post, image):
@@ -86,15 +86,14 @@ class AzureBoard:
                 **entity,
                 "has_image": bool(image),
             })
-        except Exception:
-            if image:
-                # An ambiguous Table timeout can follow a committed insert.
-                # Clean up the upload only after confirming the row is absent.
-                try:
-                    self.table.get_entity("posts", post["id"])
-                except ResourceNotFoundError:
+        except AzureError as error:
+            # A timeout may arrive after Azure commits the insert.
+            try:
+                self.table.get_entity("posts", post["id"])
+            except ResourceNotFoundError:
+                if image:
                     self.images.delete_blob(f"{post['id']}.webp")
-            raise
+                raise error
 
     def image(self, post_id):
         try:
