@@ -56,7 +56,7 @@ jobs:
           WEBAPP_NAME: ${{ vars.AZURE_WEBAPP_NAME }}
         run: |
           az webapp deploy --resource-group "$RESOURCE_GROUP" --name "$WEBAPP_NAME" \
-            --src-path "$RUNNER_TEMP/board.zip" --type zip --only-show-errors
+            --src-path "$RUNNER_TEMP/board.zip" --type zip --track-status false --only-show-errors
       - name: Verify the static demo and posting API
         env:
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}

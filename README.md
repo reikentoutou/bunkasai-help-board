@@ -2,8 +2,8 @@
 
 文化祭を準備する高校生のための掲示板です。募集・貸し借り・質問の投稿を、キーワードや受付状況で絞り込めます。
 
-- [公開掲示板](https://bunkasai-help-board-rk.azurewebsites.net/)
-- [静的デモ](https://bunkasai-help-board-rk.azurewebsites.net/demo/)
+- [公開掲示板](https://bunkasai-helpboard-rk.azurewebsites.net/)
+- [静的デモ](https://bunkasai-helpboard-rk.azurewebsites.net/demo/)
 
 ## ローカルで起動
 
